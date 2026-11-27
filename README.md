@@ -6,10 +6,10 @@
 
 ### Windows 启动
 
-安装 Python 3.10 或更高版本，双击 `start_windows.bat`。脚本创建 `.venv`、安装 `requirements.txt` 并启动浏览器中的 Streamlit 页面。也可手动执行：
+安装 Python 3.10～3.13 并将其加入 PATH，双击 `start_windows.bat`。脚本创建 `.venv`、安装 `requirements.txt` 并启动浏览器中的 Streamlit 页面。也可手动执行：
 
 ```bat
-py -3 -m venv .venv
+python -m venv .venv
 .venv\Scripts\python.exe -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple --only-binary=:all: -r requirements.txt
 .venv\Scripts\python.exe -m streamlit run app.py
 ```
@@ -24,7 +24,7 @@ py -3 -m venv .venv
 
 ### 打包为 Windows 可执行文件
 
-在 Windows 上安装 Python 3.10 或更新版本，进入项目目录运行 `build_windows.bat`。脚本使用清华镜像安装依赖，并生成 `dist\kaco-power-analyzer.exe`。双击或在终端运行该文件，打开终端显示的本地网址。可执行文件不包含示例日志；上传日志后进行分析。单文件程序首次启动需要解包，可能比脚本启动稍慢。Windows 版必须由 Windows 环境构建；本地 Linux 无法直接用 PyInstaller 生成 Windows 程序。
+在 Windows 上安装 Python 3.10～3.13 并将其加入 PATH，进入项目目录运行 `build_windows.bat`。脚本使用清华镜像安装依赖，并生成 `dist\kaco-power-analyzer.exe`。双击或在终端运行该文件，打开终端显示的本地网址。可执行文件不包含示例日志；上传日志后进行分析。单文件程序首次启动需要解包，可能比脚本启动稍慢。Windows 版必须由 Windows 环境构建；本地 Linux 无法直接用 PyInstaller 生成 Windows 程序。
 
 如果将 `kaco_power_analyzer` 作为 GitHub 仓库根目录推送，可通过 Actions 的 **Build Windows executable → Run workflow** 构建，完成后下载 `kaco-power-analyzer-windows` 构件；工作流位于 `.github/workflows/build-windows.yml`。如果仓库根目录是该项目的父目录，需将工作流文件移至仓库根目录的 `.github/workflows/`，并相应修改工作目录和构件路径。
 
