@@ -18,6 +18,8 @@ python -m venv .venv
 
 安装 Python 3.10 或更高版本及 `venv` 组件后，在项目目录执行 `bash start_linux.sh`。脚本会创建 `.venv`，使用清华镜像安装依赖并启动 Streamlit；后续启动可运行同一命令。若系统有多个 Python 版本，可指定 `PYTHON_BIN=python3.11 bash start_linux.sh`。脚本会把额外参数传给 Streamlit，例如 `bash start_linux.sh --server.port 8502`。
 
+项目使用 `.streamlit/config.toml` 的 `client.toolbarMode="minimal"` 隐藏右上角的 Deploy 开发工具按钮；打包程序也内置了相同配置。修改配置后需重启程序。
+
 ### 打包为 Linux 可执行文件
 
 在项目目录执行 `bash build_linux.sh`。脚本从清华镜像安装打包依赖，用 PyInstaller 生成 `dist/kaco-power-analyzer`；运行 `./dist/kaco-power-analyzer` 后打开终端显示的本地网址。可执行文件包含界面和 Python 依赖，不包含示例日志；在网页中选择 `.log` 文件即可。需要在目标 Linux 系统或兼容的系统上打包，不能由 Linux 构建出 Windows 程序。若已有虚拟环境，可用 `BUILD_VENV=/path/to/venv bash build_linux.sh` 复用。

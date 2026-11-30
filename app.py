@@ -90,7 +90,7 @@ def show_import():
         for column, (label, value) in zip(columns, (("日志行数", stats["Log_Lines"]), ("设备", stats["Devices"]),
                                            ("有效响应", stats["Valid_Responses"]), ("异常记录", stats["Anomalies"]))):
             column.metric(label, value)
-        st.info("32 位高字在前是候选解析方式；工程值仍需与设备显示或协议说明核对。")
+        st.info("Bug反馈请联系葛须隽")
 
 
 def show_devices(result):
